@@ -1,6 +1,9 @@
-# ReAct Algorithm Tutorial: Building an AI Agent from Scratch
+Here is the updated `README.md` with the specific commit hash lines removed.
 
-This branch (`project/ReAct-Algo`) is a step-by-step tutorial demonstrating how to build an AI agent using the **ReAct (Reasoning + Acting) algorithm** with LangChain. Each commit represents a distinct stage in the implementation, allowing you to understand the architecture from the ground up.
+```markdown
+# LangChain ReAct Agent from Scratch
+
+> **Note:** This example is based on the **[LangChain - Develop AI Agents with Python & OpenAI](https://www.udemy.com/course/langchain/)** course. The original source code can be found in the repository: [emarco177/langchain-course](https://github.com/emarco177/langchain-course).
 
 ## What is ReAct?
 
@@ -53,7 +56,6 @@ graph TB
 ## Tutorial Structure
 
 ### Commit 1: Bootstrap LangChain ReAct Algorithm Environment
-**Commit:** `4c74588`
 
 **What was added:**
 - Python 3.11 environment with `uv` package manager
@@ -68,7 +70,6 @@ graph TB
 ---
 
 ### Commit 2: Add LangChain Tools and ReAct Prompt Template
-**Commit:** `4a871d1`
 
 **What was added:**
 - Enhanced `get_text_length` tool with the `@tool` decorator
@@ -89,7 +90,6 @@ graph TB
 ---
 
 ### Commit 3: Implement ReAct Agent Step with Tool Execution
-**Commit:** `4d2f8b7`
 
 **What was added:**
 - `ReActSingleInputOutputParser` to parse LLM output into `AgentAction` or `AgentFinish`
@@ -116,7 +116,6 @@ graph TB
 ---
 
 ### Commit 4: Add ReAct Loop and CallbackHandler for Agent Execution
-**Commit:** `5fd2e06`
 
 **What was added:**
 - **Full ReAct reasoning loop** using a `while` loop:
@@ -138,7 +137,6 @@ graph TB
 ---
 
 ### Commit 5: Switch from ReAct Prompting to Native Tool Calling
-**Commit:** `e2a03c3` (current)
 
 **What was changed:**
 - **Removed** the manual ReAct prompt template
@@ -160,12 +158,46 @@ graph TB
 ## Running the Tutorial
 
 ### Prerequisites
+
+#### 1. Python Environment
 ```bash
 # Install uv (if not already installed)
 curl -LsSf https://astral.sh/uv/install.sh | sh
 
 # Set up environment
 uv sync
+```
+
+#### 2. Ollama Setup (macOS)
+To run this tutorial using a local LLM instead of OpenAI, follow these steps to install and configure Ollama.
+
+**Install and Run:**
+```bash
+# Download and install Ollama
+brew install ollama
+
+# Start the Ollama server (keep this running in a separate terminal)
+ollama serve
+```
+
+**Pull the Model:**
+We will be using `ministral-3:8b` for this tutorial. In a new terminal window:
+```bash
+ollama pull ministral-3:8b
+```
+
+**Code Configuration:**
+To use the local model, update `main.py` to initialize `ChatOllama` instead of `ChatOpenAI`:
+
+```python
+# In main.py
+from langchain_ollama import ChatOllama
+
+llm = ChatOllama(
+    model="ministral-3:8b",
+    temperature=0,
+    callbacks=[AgentCallbackHandler()],
+)
 ```
 
 ### Run the Agent
@@ -194,12 +226,6 @@ The length of the word "DOG" is 3 characters.
 ## Learning Path
 
 To understand the evolution from manual ReAct to native tool calling:
-
-1. **Start at commit `4c74588`** and explore the basic setup
-2. **Check out `4a871d1`** to see the ReAct prompt template
-3. **Move to `4d2f8b7`** to understand action parsing and tool execution
-4. **Study `5fd2e06`** to see the full reasoning loop with scratchpad
-5. **End at `e2a03c3`** to see the simplified modern approach
 
 You can check out any commit and run the code:
 ```bash

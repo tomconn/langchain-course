@@ -3,7 +3,7 @@ from typing import List
 from dotenv import load_dotenv
 from langchain_core.messages import HumanMessage, ToolMessage
 from langchain.tools import tool, BaseTool
-from langchain_openai import ChatOpenAI
+from langchain_ollama import ChatOllama
 
 from callbacks import AgentCallbackHandler
 
@@ -32,7 +32,8 @@ if __name__ == "__main__":
     print("Hello LangChain Tools (.bind_tools)!")
     tools = [get_text_length]
 
-    llm = ChatOpenAI(
+    llm = ChatOllama(
+        model="ministral-3:8b",
         temperature=0,
         callbacks=[AgentCallbackHandler()],
     )
